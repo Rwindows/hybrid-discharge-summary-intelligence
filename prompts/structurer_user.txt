@@ -1,0 +1,17 @@
+NOTE METADATA:
+- note_id: {{ note_id }}
+- patient_id: {{ patient_id }}
+- document_type: {{ document_type }}
+
+EXTRACTED EVIDENCE ({{ evidence_count }} items):
+{% for item in evidence_items %}
+---
+[{{ loop.index }}] type={{ item.entity_type }} | assertion={{ item.assertion }} | section={{ item.section }}
+    text: "{{ item.source_text }}"
+    statement: "{{ item.statement_text }}"
+{% if item.relation_context %}    context: {{ item.relation_context | join(", ") }}{% endif %}
+
+{% endfor %}
+---
+
+Produce the structured JSON output now.
